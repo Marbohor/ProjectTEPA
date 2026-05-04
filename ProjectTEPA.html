@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto TEPA - Ecosistema Educativo Inteligente</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(229, 231, 235, 0.5);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+
+        .ai-chat-bubble {
+            border-radius: 18px;
+            padding: 12px 18px;
+            margin-bottom: 12px;
+            max-width: 85%;
+            line-height: 1.6;
+        }
+
+        .pitch-step {
+            transition: all 0.3s ease;
+        }
+
+        .pitch-step:hover {
+            transform: translateX(10px);
+            border-left-color: #3b82f6;
+        }
+
+        .acronym-card {
+            background: #facc15;
+            color: #0f172a;
+            box-shadow: 0 10px 20px -3px rgba(250, 204, 21, 0.4);
+        }
+
+        .loading-spinner {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid #fff;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Mejoras de contraste y espaciado */
+        p {
+            line-height: 1.7;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+    <!-- Navegación -->
+    <nav class="fixed top-0 w-full z-50 glass-morphism shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-blue-600 p-2.5 rounded-xl">
+                    <i data-lucide="brain-circuit" class="text-white w-7 h-7"></i>
+                </div>
+                <span class="font-extrabold text-2xl tracking-tight italic">Proyecto TEPA</span>
+            </div>
+            <div class="hidden md:flex gap-6 text-sm font-bold uppercase tracking-wide">
+                <button onclick="scrollToSection('inicio')" class="hover:text-blue-600 transition">Inicio</button>
+                <button onclick="scrollToSection('problema')" class="hover:text-blue-600 transition">Problema</button>
+                <button onclick="scrollToSection('arquitectura')" class="hover:text-blue-600 transition">IA</button>
+                <button onclick="scrollToSection('recursos')" class="hover:text-blue-600 transition">Recursos</button>
+                <button onclick="scrollToSection('pitch')" class="hover:text-blue-600 transition">Pitch</button>
+                <button onclick="scrollToSection('laboratorio')"
+                    class="text-blue-600 bg-blue-50 px-4 py-2 rounded-full border border-blue-100 hover:bg-blue-600 hover:text-white transition">✨
+                    Laboratorio</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="pt-40 pb-24 hero-gradient text-white">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-8 tracking-tight">Ecosistema Educativo Inteligente</h1>
+            <p class="text-2xl md:text-3xl text-blue-100 max-w-4xl mx-auto mb-14 leading-relaxed font-light">
+                Transformando la enseñanza de las Ciencias Sociales mediante la IA para el desarrollo del pensamiento
+                crítico.
+                <span
+                    class="block mt-6 text-yellow-300 font-bold opacity-100 drop-shadow-sm tracking-wider uppercase text-lg md:text-xl">
+                    (Tiempo — Espacio — Personajes — Acciones)
+                </span>
+            </p>
+            <div class="flex flex-wrap justify-center gap-6">
+                <div
+                    class="acronym-card p-6 rounded-2xl border-2 border-yellow-500 w-36 md:w-44 transform hover:-translate-y-2 transition duration-300">
+                    <span class="block text-5xl font-black mb-1">T</span>
+                    <span class="text-xs uppercase tracking-widest font-extrabold">Tiempo</span>
+                </div>
+                <div
+                    class="acronym-card p-6 rounded-2xl border-2 border-yellow-500 w-36 md:w-44 transform hover:-translate-y-2 transition duration-300">
+                    <span class="block text-5xl font-black mb-1">E</span>
+                    <span class="text-xs uppercase tracking-widest font-extrabold">Espacio</span>
+                </div>
+                <div
+                    class="acronym-card p-6 rounded-2xl border-2 border-yellow-500 w-36 md:w-44 transform hover:-translate-y-2 transition duration-300">
+                    <span class="block text-5xl font-black mb-1">P</span>
+                    <span class="text-xs uppercase tracking-widest font-extrabold">Personajes</span>
+                </div>
+                <div
+                    class="acronym-card p-6 rounded-2xl border-2 border-yellow-500 w-36 md:w-44 transform hover:-translate-y-2 transition duration-300">
+                    <span class="block text-5xl font-black mb-1">A</span>
+                    <span class="text-xs uppercase tracking-widest font-extrabold">Acciones</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. El Problema e Impacto -->
+    <section id="problema" class="py-24 max-w-7xl mx-auto px-4">
+        <div class="flex flex-col lg:flex-row gap-16 items-start">
+            <!-- Izquierda -->
+            <div class="lg:w-1/2 lg:sticky lg:top-28">
+                <span class="text-blue-600 font-black tracking-widest uppercase text-xs">Diagnóstico Educativo</span>
+                <h2 class="text-4xl font-extrabold mt-3 mb-8 leading-tight">Del Aula memorística al <br><span
+                        class="text-blue-600 italic">Laboratorio de Ideas vivas.</span></h2>
+                <div class="space-y-6">
+                    <div class="flex gap-5 items-start bg-red-50 p-6 rounded-2xl border-l-8 border-red-500 shadow-sm">
+                        <i data-lucide="alert-circle" class="text-red-600 shrink-0 w-6 h-6 mt-1"></i>
+                        <p class="text-base text-slate-700"><strong>Modelo Tradicional:</strong> Los maestros mantienen
+                            una enseñanza lineal centrada en la repetición de datos, lo que genera una subutilización
+                            crítica de la tecnología.</p>
+                    </div>
+                    <div
+                        class="flex gap-5 items-start bg-green-50 p-6 rounded-2xl border-l-8 border-green-500 shadow-sm">
+                        <i data-lucide="check-circle-2" class="text-green-600 shrink-0 w-6 h-6 mt-1"></i>
+                        <p class="text-base text-slate-700"><strong>Modelo Crítico (UNESCO):</strong> Integración de
+                            narrativas complejas para construir ciudadanía global mediante el análisis situacional y el
+                            diálogo intercultural.</p>
+                    </div>
+                </div>
+
+                <!-- Pregunta de Investigación -->
+                <div
+                    class="mt-10 p-8 bg-slate-900 text-white rounded-3xl shadow-2xl relative overflow-hidden ring-4 ring-blue-500/20">
+                    <div
+                        class="absolute top-0 right-0 p-3 bg-blue-600 text-[10px] font-black uppercase tracking-widest rounded-bl-xl">
+                        Data Driven</div>
+                    <h4 class="text-blue-400 font-black text-sm uppercase tracking-widest mb-4 flex items-center gap-2">
+                        <i data-lucide="microscope" class="w-4 h-4"></i> Pregunta de Investigación
+                    </h4>
+                    <p class="text-lg md:text-xl leading-relaxed font-semibold italic text-blue-50">
+                        ¿En qué medida la implementación de un ecosistema basado en IA mejora la capacidad de análisis
+                        crítico y argumentación histórica, y cómo los datos de interacción permiten predecir y
+                        personalizar las rutas de aprendizaje?
+                    </p>
+                </div>
+            </div>
+
+            <!-- Derecha: Impacto -->
+            <div class="lg:w-1/2 space-y-10">
+                <div
+                    class="bg-white rounded-[2rem] p-8 relative shadow-md border border-slate-100 hover:shadow-xl transition-all duration-300">
+                    <div
+                        class="absolute -top-4 left-6 bg-yellow-400 text-slate-900 px-5 py-2 font-black rounded-xl shadow-lg uppercase text-xs tracking-tighter">
+                        Impacto Estudiantes</div>
+                    <p class="text-lg leading-relaxed text-slate-800 italic mt-2">
+                        Pasan de ser receptores pasivos de fechas y nombres a ser <span
+                            class="font-bold text-blue-600 underline decoration-yellow-400 underline-offset-4">"investigadores
+                            activos"</span> que interactúan con simulaciones y fuentes primarias procesadas por IA.
+                    </p>
+                </div>
+
+                <div
+                    class="bg-white rounded-[2rem] p-8 relative shadow-md border border-slate-100 hover:shadow-xl transition-all duration-300">
+                    <div
+                        class="absolute -top-4 left-6 bg-yellow-400 text-slate-900 px-5 py-2 font-black rounded-xl shadow-lg uppercase text-xs tracking-tighter">
+                        Impacto Docentes</div>
+                    <p class="text-lg leading-relaxed text-slate-800 italic mt-2">
+                        La IA gestiona la transmisión de conceptos básicos, permitiendo que el docente se enfoque en el
+                        <span class="font-bold text-blue-600 underline decoration-yellow-400 underline-offset-4">debate
+                            de alto nivel</span>, la mentoría y la resolución de dudas complejas.
+                    </p>
+                </div>
+
+                <div
+                    class="bg-white rounded-[2rem] p-8 relative shadow-md border border-slate-100 hover:shadow-xl transition-all duration-300">
+                    <div
+                        class="absolute -top-4 left-6 bg-yellow-400 text-slate-900 px-5 py-2 font-black rounded-xl shadow-lg uppercase text-xs tracking-tighter">
+                        Impacto Institución</div>
+                    <p class="text-lg leading-relaxed text-slate-800 italic mt-2">
+                        La institución transforma la tecnología de "amenaza" a <span
+                            class="font-bold text-blue-600 underline decoration-yellow-400 underline-offset-4">activo
+                            estratégico</span>, utilizando datos agregados para ajustar el currículo basándose en la
+                        realidad del aula digital.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Arquitectura de IA -->
+    <section id="arquitectura" class="py-24 bg-slate-900 text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-5xl font-black mb-4 tracking-tighter">Arquitectura Híbrida de IA</h2>
+            <p class="text-xl text-slate-400 mb-16 max-w-3xl mx-auto font-light">Sinergia tecnológica para un
+                aprendizaje multisensorial y profundo.</p>
+
+            <div class="grid md:grid-cols-2 gap-10 mb-24">
+                <div
+                    class="bg-slate-800/80 p-10 rounded-[2.5rem] border-2 border-slate-700 hover:border-blue-500 transition-all group backdrop-blur-sm">
+                    <div
+                        class="w-20 h-20 bg-blue-500/10 rounded-3xl flex items-center justify-center mx-auto mb-8 group-hover:bg-blue-500/20 transition-all">
+                        <i data-lucide="camera" class="w-10 h-10 text-blue-400"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-4">CNN (Red Convolucional)</h3>
+                    <p class="text-lg text-slate-400 italic leading-relaxed">Especializada en la descodificación del
+                        patrimonio visual: mapas antiguos, iconografía política y análisis arqueológico.</p>
+                </div>
+                <div
+                    class="bg-slate-800/80 p-10 rounded-[2.5rem] border-2 border-slate-700 hover:border-purple-500 transition-all group backdrop-blur-sm">
+                    <div
+                        class="w-20 h-20 bg-purple-500/10 rounded-3xl flex items-center justify-center mx-auto mb-8 group-hover:bg-purple-500/20 transition-all">
+                        <i data-lucide="message-square" class="w-10 h-10 text-purple-400"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-4">Transformer / LLM</h3>
+                    <p class="text-lg text-slate-400 italic leading-relaxed">Motor semántico para el diálogo socrático y
+                        la construcción de argumentos críticos basados en el lenguaje.</p>
+                </div>
+            </div>
+
+            <!-- ¿Qué problema resuelve? -->
+            <div class="mt-24 border-t border-slate-800 pt-20">
+                <h3
+                    class="text-4xl font-black mb-14 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
+                    ¿Qué problema resuelve esta arquitectura?</h3>
+                <div class="grid lg:grid-cols-3 gap-8 text-left">
+                    <div
+                        class="bg-slate-800/40 p-10 rounded-3xl border border-slate-700/50 hover:bg-slate-800 transition duration-300">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="p-3.5 bg-yellow-400/10 rounded-2xl"><i data-lucide="zap"
+                                    class="w-8 h-8 text-yellow-400"></i></div>
+                            <h4 class="font-extrabold text-xl">Rompe la linealidad</h4>
+                        </div>
+                        <p class="text-base text-slate-300 leading-relaxed">
+                            El estudiante debe <span class="text-white font-bold">"negociar" el conocimiento</span> con
+                            la IA en un flujo bidireccional, superando la lectura pasiva de textos estáticos.
+                        </p>
+                    </div>
+                    <div
+                        class="bg-slate-800/40 p-10 rounded-3xl border border-slate-700/50 hover:bg-slate-800 transition duration-300">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="p-3.5 bg-red-400/10 rounded-2xl"><i data-lucide="shield-check"
+                                    class="w-8 h-8 text-red-400"></i></div>
+                            <h4 class="font-extrabold text-xl">Antiplagio por diseño</h4>
+                        </div>
+                        <p class="text-base text-slate-300 leading-relaxed">
+                            Al ser un diálogo dinámico y único por sesión, el alumno <span
+                                class="text-white font-bold">no puede copiar una respuesta estándar</span>; debe
+                            construir su propio argumento.
+                        </p>
+                    </div>
+                    <div
+                        class="bg-slate-800/40 p-10 rounded-3xl border border-slate-700/50 hover:bg-slate-800 transition duration-300">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="p-3.5 bg-green-400/10 rounded-2xl"><i data-lucide="trending-up"
+                                    class="w-8 h-8 text-green-400"></i></div>
+                            <h4 class="font-extrabold text-xl">Escalabilidad Crítica</h4>
+                        </div>
+                        <p class="text-base text-slate-300 leading-relaxed">
+                            Garantiza un <span class="text-white font-bold">tutor personalizado</span> para 40
+                            estudiantes de forma simultánea, superando las limitaciones físicas de un solo docente.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Decisiones bajo Incertidumbre -->
+    <section id="incertidumbre" class="py-16 bg-slate-100 border-y border-slate-200 shadow-inner">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl font-black mb-10 text-center uppercase tracking-tight text-slate-800">Decisiones bajo
+                Incertidumbre</h2>
+            <div class="grid md:grid-cols-3 gap-8 text-left">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <p class="font-black text-blue-600 mb-2 flex items-center gap-3 text-lg"><i data-lucide="wifi-off"
+                            class="w-5 h-5"></i> Brecha de Acceso</p>
+                    <p class="text-base text-slate-700 font-medium italic">Arquitectura ligera: procesamiento en
+                        servidor para garantizar equidad ante conexiones lentas.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <p class="font-black text-purple-600 mb-2 flex items-center gap-3 text-lg"><i
+                            data-lucide="refresh-cw" class="w-5 h-5"></i> Evolución Tecnológica</p>
+                    <p class="text-base text-slate-700 font-medium italic">APIs modulares: permite cambiar modelos de IA
+                        sin rediseñar la infraestructura principal.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <p class="font-black text-green-600 mb-2 flex items-center gap-3 text-lg"><i
+                            data-lucide="graduation-cap" class="w-5 h-5"></i> Alfabetización Digital</p>
+                    <p class="text-base text-slate-700 font-medium italic">"Modo Guía": sugerencias didácticas
+                        inteligentes para empoderar al docente en el aula.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Gestión de Datos y Ética -->
+    <section id="datos" class="py-24 max-w-7xl mx-auto px-4">
+        <div class="grid md:grid-cols-2 gap-12">
+            <div class="bg-white p-10 rounded-[2.5rem] border shadow-md hover:shadow-lg transition">
+                <h2 class="text-3xl font-black mb-8 flex items-center gap-3 text-slate-800"><i data-lucide="database"
+                        class="text-blue-600 w-8 h-8"></i> Gestión de Datos</h2>
+                <ul class="text-lg space-y-5 mb-8 text-slate-700">
+                    <li class="border-b pb-4 flex items-center gap-3"><i data-lucide="check"
+                            class="text-blue-500 w-5 h-5"></i> <strong>Fuentes:</strong> Diseño Curricular y textos
+                        académicos.</li>
+                    <li class="flex items-center gap-3"><i data-lucide="check" class="text-blue-500 w-5 h-5"></i>
+                        <strong>Analítica:</strong> Logs de interacción para predecir rutas.</li>
+                </ul>
+                <div class="p-6 bg-blue-50 rounded-2xl border-2 border-blue-100">
+                    <p class="text-base text-slate-800 leading-relaxed font-medium">
+                        La inconsistencia de los datos se resuelve con una <span
+                            class="font-black text-blue-700 bg-white px-2 py-0.5 rounded shadow-sm">'Gema' en
+                            Gemini</span> especializada en curaduría académica.
+                    </p>
+                </div>
+            </div>
+            <div class="bg-white p-10 rounded-[2.5rem] border shadow-md hover:shadow-lg transition">
+                <h2 class="text-3xl font-black mb-8 flex items-center gap-3 text-slate-800"><i
+                        data-lucide="shield-check" class="text-red-500 w-8 h-8"></i> Ética y Mitigación</h2>
+                <div class="space-y-6">
+                    <div class="p-5 bg-red-50 rounded-2xl border-l-4 border-red-400">
+                        <p class="text-sm font-black text-red-700 uppercase tracking-widest mb-1">Riesgo 1: Plagio</p>
+                        <p class="text-base text-slate-700 font-medium italic">Evaluación basada en el proceso y
+                            diálogos únicos por cada sesión de aprendizaje.</p>
+                    </div>
+                    <div class="p-5 bg-yellow-50 rounded-2xl border-l-4 border-yellow-400">
+                        <p class="text-sm font-black text-yellow-700 uppercase tracking-widest mb-1">Riesgo 2:
+                            Alucinaciones</p>
+                        <p class="text-base text-slate-700 font-medium italic">Sistema RAG vinculado exclusivamente a la
+                            bibliografía oficial del docente.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Creación de Recursos -->
+    <section id="recursos" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-4xl font-black text-center mb-14 tracking-tighter">Creación de Recursos</h2>
+            <div class="grid md:grid-cols-2 gap-10">
+                <a href="https://historia-descubierta-web.lovable.app/" target="_blank"
+                    class="group bg-slate-50 p-10 rounded-[2.5rem] border-2 border-slate-100 hover:border-blue-400 hover:shadow-2xl transition-all flex items-start gap-8">
+                    <div
+                        class="shrink-0 p-5 bg-blue-100 rounded-3xl text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
+                        <i data-lucide="compass" class="w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-black mb-3 group-hover:text-blue-600 transition">El Descubrimiento de
+                            América</h3>
+                        <p class="text-base text-slate-500 italic leading-relaxed">Análisis crítico de fuentes primarias
+                            y cartografía histórica.</p>
+                    </div>
+                </a>
+
+                <a href="https://ais-pre-ui3z5cbwuteowa6bct7a46-632618251919.us-east1.run.app" target="_blank"
+                    class="group bg-slate-50 p-10 rounded-[2.5rem] border-2 border-slate-100 hover:border-green-400 hover:shadow-2xl transition-all flex items-start gap-8">
+                    <div
+                        class="shrink-0 p-5 bg-green-100 rounded-3xl text-green-600 group-hover:bg-green-600 group-hover:text-white transition-all duration-300">
+                        <i data-lucide="leaf" class="w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-black mb-3 group-hover:text-green-600 transition">La Madre Tierra</h3>
+                        <p class="text-base text-slate-500 italic leading-relaxed">Relación interdisciplinaria entre
+                            naturaleza, ética y legislación global.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Viabilidad -->
+    <section id="viabilidad" class="py-12 bg-blue-600 text-white shadow-2xl">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
+            <div class="shrink-0 bg-white/20 p-4 rounded-2xl">
+                <i data-lucide="rocket" class="w-12 h-12 text-yellow-300"></i>
+            </div>
+            <p class="text-lg md:text-xl font-bold italic opacity-100 leading-relaxed tracking-tight">
+                "Este proyecto es viable porque utiliza infraestructura existente y resuelve el aislamiento pedagógico
+                mediante datos en tiempo real. Al cerrar la brecha de uso de la IA, preparamos ciudadanos críticos para
+                una sociedad global."
+            </p>
+        </div>
+    </section>
+
+    <!-- 6. Elevator Pitch -->
+    <section id="pitch" class="py-24 bg-slate-900 text-white">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-4xl font-black text-center mb-16 flex items-center justify-center gap-4">
+                <i data-lucide="mic-2" class="text-blue-500"></i> Elevator Pitch (5 Min)
+            </h2>
+            <div class="space-y-6">
+                <div class="pitch-step bg-slate-800 p-8 rounded-2xl border-l-8 border-blue-500">
+                    <span class="text-blue-400 font-black text-xs uppercase tracking-widest">Minuto 0-1: El
+                        Problema</span>
+                    <p class="text-lg mt-2 italic font-medium">"Buscamos ciudadanos globales, no discos duros de fechas
+                        históricas. Combatimos el modelo memorístico."</p>
+                </div>
+                <div class="pitch-step bg-slate-800 p-8 rounded-2xl border-l-8 border-purple-500">
+                    <span class="text-purple-400 font-black text-xs uppercase tracking-widest">Minuto 1-2: La
+                        Solución</span>
+                    <p class="text-base mt-2 font-medium">Implementamos <span
+                            class="text-white border-b-2 border-purple-500">Transformers</span> para diálogo socrático y
+                        <span class="text-white border-b-2 border-blue-500">CNN</span> para el análisis patrimonial
+                        visual.</p>
+                </div>
+                <div class="pitch-step bg-slate-800 p-8 rounded-2xl border-l-8 border-green-500">
+                    <span class="text-green-400 font-black text-xs uppercase tracking-widest">Minuto 2-3: Los
+                        Datos</span>
+                    <p class="text-base mt-2 font-medium">Usamos <span
+                            class="text-white border-b-2 border-green-500">Gemas de Gemini</span> para curaduría
+                        académica y datos de interacción para personalizar rutas.</p>
+                </div>
+                <div class="pitch-step bg-slate-800 p-8 rounded-2xl border-l-8 border-yellow-500">
+                    <span class="text-yellow-400 font-black text-xs uppercase tracking-widest">Minuto 3-4: La
+                        Ética</span>
+                    <p class="text-base mt-2 font-medium">Mitigamos el sesgo mediante <span
+                            class="text-white border-b-2 border-yellow-500">IA Explicable (XAI)</span> y citas exactas
+                        para validación crítica.</p>
+                </div>
+                <div
+                    class="pitch-step bg-blue-600 p-10 rounded-3xl shadow-2xl transform scale-105 border-2 border-blue-400">
+                    <span class="text-blue-100 font-black text-xs uppercase tracking-widest">Minuto 4-5: El
+                        Impacto</span>
+                    <p class="text-2xl font-black mt-3 leading-tight uppercase">"Transformamos el aula de un repositorio
+                        pasivo en un laboratorio de ideas vivas."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Laboratorio de IA -->
+    <section id="laboratorio" class="py-24 max-w-7xl mx-auto px-4 bg-slate-50 border-t">
+        <div class="text-center mb-20">
+            <span
+                class="bg-blue-100 text-blue-700 px-6 py-2 rounded-full text-xs font-black uppercase tracking-widest">Experiencia
+                Práctica</span>
+            <h2 class="text-5xl font-black mt-6 tracking-tighter">Laboratorio TEPA ✨</h2>
+            <p class="text-xl text-slate-600 mt-6 max-w-3xl mx-auto font-medium">Pon a prueba el motor de IA diseñado
+                para transformar el pensamiento histórico en tiempo real.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12">
+            <!-- Chat Socrático -->
+            <div
+                class="bg-white rounded-[2.5rem] shadow-2xl border-2 border-slate-100 overflow-hidden flex flex-col h-[600px] hover:shadow-blue-200 transition-all duration-500">
+                <div class="bg-slate-900 p-6 text-white flex justify-between items-center">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="message-circle" class="text-blue-400 w-6 h-6"></i>
+                        <span class="font-black tracking-tight text-lg uppercase">Diálogo Socrático ✨</span>
+                    </div>
+                    <select id="tutorRole"
+                        class="bg-slate-800 text-xs font-bold p-2.5 rounded-xl outline-none border-2 border-slate-700 cursor-pointer">
+                        <option value="un filósofo de la antigua Grecia">Sócrates</option>
+                        <option value="un soldado de la Guerra del Chaco">Soldado Chaco</option>
+                        <option value="Antonio José de Sucre">Mariscal Sucre</option>
+                    </select>
+                </div>
+                <div id="chatBox" class="flex-1 p-8 overflow-y-auto bg-slate-50/50 space-y-4">
+                    <div
+                        class="ai-chat-bubble bg-white shadow-md border-2 border-slate-100 self-start text-base font-medium">
+                        Investigador, ¿estás listo para cuestionar el pasado? Selecciona mi identidad y dime qué quieres
+                        debatir hoy.
+                    </div>
+                </div>
+                <div class="p-6 bg-white border-t-2 flex gap-3">
+                    <input type="text" id="chatInput" placeholder="Escribe tu reflexión..."
+                        class="flex-1 bg-slate-100 p-4 rounded-2xl text-base outline-none border-2 border-transparent focus:border-blue-500 transition font-medium">
+                    <button onclick="sendChatMessage()" id="chatBtn"
+                        class="bg-blue-600 text-white p-4 rounded-2xl hover:bg-blue-700 transition shadow-lg">
+                        <i data-lucide="send" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Analizador y Dilemas -->
+            <div class="space-y-10">
+                <div
+                    class="bg-white p-10 rounded-[2.5rem] border-2 border-slate-100 shadow-xl hover:shadow-purple-100 transition-all duration-500">
+                    <h3 class="font-black text-2xl mb-6 flex items-center gap-3 text-slate-800">
+                        <i data-lucide="search-code" class="text-purple-600 w-7 h-7"></i> Analizador ✨
+                    </h3>
+                    <p class="text-base text-slate-500 mb-6 font-medium">Detecta sesgos eurocéntricos o intenciones
+                        ocultas en textos históricos.</p>
+                    <textarea id="sourceText" rows="3"
+                        class="w-full p-5 bg-slate-50 border-2 border-slate-100 rounded-2xl text-base mb-6 outline-none focus:border-purple-500 transition font-medium"
+                        placeholder="Ej: 'Trajeron la civilización...'"></textarea>
+                    <button onclick="analyzeSource()" id="analyzeBtn"
+                        class="w-full py-4 bg-purple-600 text-white font-black rounded-2xl hover:bg-purple-700 transition flex items-center justify-center gap-3 shadow-xl">
+                        ANALIZAR FUENTE <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </button>
+                    <div id="analysisResult"
+                        class="mt-6 p-6 bg-purple-50 rounded-2xl text-base text-purple-900 hidden font-medium border border-purple-100 leading-relaxed">
+                    </div>
+                </div>
+
+                <div
+                    class="bg-slate-900 p-10 rounded-[2.5rem] shadow-2xl text-white relative overflow-hidden ring-4 ring-blue-500/10">
+                    <div class="absolute -right-16 -bottom-16 w-56 h-56 bg-blue-500/20 rounded-full blur-3xl"></div>
+                    <h3 class="font-black text-2xl mb-4 flex items-center gap-3 text-blue-400">
+                        <i data-lucide="swords" class="w-7 h-7"></i> Dilemas ✨
+                    </h3>
+                    <div id="dilemmaResult" class="min-h-[100px] flex items-center mb-8">
+                        <p class="text-lg italic text-slate-300 font-medium">Crea un escenario de decisión crítica
+                            basado en el pasado para debatir en clase.</p>
+                    </div>
+                    <button onclick="generateDilemma()" id="dilemmaBtn"
+                        class="w-full py-4 bg-blue-500 text-white font-black rounded-2xl hover:bg-blue-400 transition shadow-xl flex items-center justify-center gap-3">
+                        GENERAR RETO <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 border-t text-center text-slate-400 text-sm bg-slate-900">
+        <div class="flex items-center justify-center gap-3 mb-6">
+            <div class="bg-blue-600 p-1.5 rounded-lg"><i data-lucide="brain-circuit" class="text-white w-4 h-4"></i>
+            </div>
+            <span class="font-black text-lg text-white tracking-tighter">Proyecto TEPA</span>
+        </div>
+        <p>© 2026 Diseño Instruccional & Inteligencia Artificial.</p>
+        <p class="mt-2 font-bold tracking-widest text-blue-500 uppercase text-[10px]">Bolivia — Ciencias Sociales —
+            Historia</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        function scrollToSection(id) {
+            const section = document.getElementById(id);
+            if (section) {
+                const navHeight = 80;
+                const offsetTop = section.offsetTop - navHeight;
+                window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+            }
+        }
+
+        const apiKey = "";
+
+        async function callGemini(prompt, systemInstruction = "") {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            };
+
+            let delay = 1000;
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error('API Error');
+                    const data = await response.json();
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text || "No se obtuvo respuesta.";
+                } catch (error) {
+                    if (i === 4) return "Error de conexión con la IA.";
+                    await new Promise(res => setTimeout(res, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        async function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const box = document.getElementById('chatBox');
+            const role = document.getElementById('tutorRole').value;
+            const btn = document.getElementById('chatBtn');
+            const text = input.value.trim();
+            if (!text) return;
+
+            box.innerHTML += `<div class="ai-chat-bubble bg-blue-600 text-white self-end ml-auto text-base shadow-lg">${text}</div>`;
+            input.value = "";
+            box.scrollTop = box.scrollHeight;
+            btn.disabled = true;
+            btn.innerHTML = `<div class="loading-spinner"></div>`;
+
+            const systemPrompt = `Eres ${role}. Usa el método socrático. No des respuestas, haz preguntas sobre Tiempo, Espacio, Personajes y Acciones (TEPA). Sé histórico y pedagógico. Máximo 2 párrafos.`;
+            const response = await callGemini(text, systemPrompt);
+
+            btn.disabled = false;
+            btn.innerHTML = `<i data-lucide="send"></i>`;
+            lucide.createIcons();
+            box.innerHTML += `<div class="ai-chat-bubble bg-white shadow-xl border-2 border-slate-100 self-start text-base text-slate-800 font-medium">${response}</div>`;
+            box.scrollTop = box.scrollHeight;
+        }
+
+        async function analyzeSource() {
+            const text = document.getElementById('sourceText').value.trim();
+            const resDiv = document.getElementById('analysisResult');
+            const btn = document.getElementById('analyzeBtn');
+            if (!text) return;
+
+            resDiv.classList.remove('hidden');
+            resDiv.innerHTML = "Analizando sesgos críticos...";
+            btn.disabled = true;
+            const response = await callGemini(text, "Eres un experto en historiografía crítica. Detecta sesgos eurocéntricos o intenciones ocultas de forma clara y directa.");
+            btn.disabled = false;
+            resDiv.innerHTML = `<p class="font-black mb-3 text-purple-700 uppercase text-xs">Resultado ✨</p>${response}`;
+        }
+
+        async function generateDilemma() {
+            const resDiv = document.getElementById('dilemmaResult');
+            const btn = document.getElementById('dilemmaBtn');
+            resDiv.innerHTML = "Construyendo reto...";
+            btn.disabled = true;
+            const response = await callGemini("Genera un dilema ético histórico real que termine con '¿Qué habrías hecho tú?'", "Eres un experto en pensamiento crítico educativo.");
+            btn.disabled = false;
+            resDiv.innerHTML = `<p class="text-lg italic text-blue-100 font-medium leading-relaxed">${response}</p>`;
+        }
+    </script>
+</body>
+
+</html>
